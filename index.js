@@ -6,14 +6,14 @@ const {v4: uuidv4} = require("uuid")
 //requiring method-overide for a delete and patch method.
 const methodOverride = require("method-override");
 
-//express framework for communication between rest and node
+//for parse the data which was come from the Frontend to json.
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 
 //for using the patch and delete method
 app.use(methodOverride('_method'));
 
-//for using of Templating ejs
+//for using of Templating ejs and view engine as a ejs
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"))
 
@@ -57,7 +57,7 @@ app.post("/posts", (req, res)=>{
     let{username, content} = req.body;
     let id= uuidv4();
     posts.push({id, username, content})
-    console.log(req.body)
+    // console.log(req.body)
     // res.send("Post request working");
     res.redirect("/posts")
 });

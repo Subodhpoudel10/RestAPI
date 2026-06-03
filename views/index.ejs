@@ -10,15 +10,15 @@
     <h1>Quora posts</h1>
     <% for(post of posts) { %>
         <div class="post">
-            <h3 class="user">@<%= post.username%> </h3>
-            <h4 class="content"><%= post.content%></h4>
+            <h3 class="user">@<%= post.username %> </h3>
+            <h4 class="content"><%= post.content %></h4>
             <br>
-            <a href="http://localhost:8080/posts/<%= post.id %>">Read More</a>
+            <a href="http://localhost:3000/posts/<%=post.id%>">Read more</a>
             <br>
-            <a href="http://localhost:8080/posts/<%= post.id %>/edit">Edit</a>
+            <a href="http://localhost:3000/posts/<%= post.id %>/edit">Edit</a>
             <br>
             <br>
-            <form method="post" action="http://localhost:8080/posts/<%= post.id %>?_method=DELETE">
+            <form method="post" action="http://localhost:3000/posts/<%= post.id %>?_method=DELETE">
                 <button href="">Delete post</button>
             </form>
 
@@ -27,6 +27,6 @@
 
     <br>
     <br><br>
-   <button><a href="http://localhost:8080/posts/new">Create new Post</a></button>
+   <button><a href="http://localhost:3000/posts/new">Create new Post</a></button>
 </body>
 </html>
